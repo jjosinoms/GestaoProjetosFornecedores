@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Projetos e Fornecedores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">📊 Gestão MVP</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-label">Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="projects">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Projetos</span>
+                </button>
+                <button class="nav-item" data-view="suppliers">
+                    <span class="nav-icon">🏢</span>
+                    <span class="nav-label">Fornecedores</span>
+                </button>
+                <button class="nav-item" data-view="data-management">
+                    <span class="nav-icon">💾</span>
+                    <span class="nav-label">Dados</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="view-header">
+                    <h2 class="view-title">Dashboard</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card" style="background-color: var(--color-bg-1);">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-projects">0</div>
+                            <div class="stat-label">Total de Projetos</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background-color: var(--color-bg-2);">
+                        <div class="stat-icon">🚀</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="active-projects">0</div>
+                            <div class="stat-label">Projetos Ativos</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background-color: var(--color-bg-3);">
+                        <div class="stat-icon">🏢</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="total-suppliers">0</div>
+                            <div class="stat-label">Total de Fornecedores</div>
+                        </div>
+                    </div>
+                    <div class="stat-card" style="background-color: var(--color-bg-4);">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="active-suppliers">0</div>
+                            <div class="stat-label">Fornecedores Ativos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="dashboard-section">
+                        <h3 class="section-title">Distribuição de Status dos Projetos</h3>
+                        <div class="status-distribution" id="status-distribution"></div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3 class="section-title">Atividades Recentes</h3>
+                        <div class="recent-activity" id="recent-activity"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects View -->
+            <section id="projects-view" class="view">
+                <div class="view-header">
+                    <h2 class="view-title">Projetos</h2>
+                    <button class="btn btn--primary" id="add-project-btn">
+                        <span>➕</span> Adicionar Projeto
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <input type="text" class="form-control search-input" id="project-search" placeholder="🔍 Buscar projetos...">
+                    <select class="form-control filter-select" id="project-status-filter">
+                        <option value="">Todos os Status</option>
+                        <option value="Planning">Planejamento</option>
+                        <option value="In Progress">Em Andamento</option>
+                        <option value="Completed">Concluído</option>
+                        <option value="On Hold">Em Espera</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="projects-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Status</th>
+                                <th>Data Início</th>
+                                <th>Data Fim</th>
+                                <th>Orçamento</th>
+                                <th>Fornecedores</th>
+                                <th class="actions-col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-tbody"></tbody>
+                    </table>
+                    <div class="empty-state" id="projects-empty">
+                        <div class="empty-icon">📋</div>
+                        <p>Nenhum projeto encontrado</p>
+                        <button class="btn btn--primary" onclick="document.getElementById('add-project-btn').click()">
+                            Adicionar Primeiro Projeto
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Suppliers View -->
+            <section id="suppliers-view" class="view">
+                <div class="view-header">
+                    <h2 class="view-title">Fornecedores</h2>
+                    <button class="btn btn--primary" id="add-supplier-btn">
+                        <span>➕</span> Adicionar Fornecedor
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <input type="text" class="form-control search-input" id="supplier-search" placeholder="🔍 Buscar fornecedores...">
+                    <select class="form-control filter-select" id="supplier-category-filter">
+                        <option value="">Todas as Categorias</option>
+                        <option value="Services">Serviços</option>
+                        <option value="Materials">Materiais</option>
+                        <option value="Equipment">Equipamentos</option>
+                        <option value="Consulting">Consultoria</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table" id="suppliers-table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Contato</th>
+                                <th>Email</th>
+                                <th>Telefone</th>
+                                <th>Categoria</th>
+                                <th>Status</th>
+                                <th class="actions-col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliers-tbody"></tbody>
+                    </table>
+                    <div class="empty-state" id="suppliers-empty">
+                        <div class="empty-icon">🏢</div>
+                        <p>Nenhum fornecedor encontrado</p>
+                        <button class="btn btn--primary" onclick="document.getElementById('add-supplier-btn').click()">
+                            Adicionar Primeiro Fornecedor
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Management View -->
+            <section id="data-management-view" class="view">
+                <div class="view-header">
+                    <h2 class="view-title">Gerenciamento de Dados</h2>
+                </div>
+
+                <div class="data-management-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3 class="card-title">💾 Exportar Dados</h3>
+                            <p class="card-description">Salve todos os seus projetos e fornecedores em um arquivo .txt</p>
+                            <button class="btn btn--primary btn--full-width" id="export-data-btn">
+                                <span>⬇️</span> Exportar Dados
+                            </button>
+                            <div class="data-info" id="last-export-info"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3 class="card-title">📤 Importar Dados</h3>
+                            <p class="card-description">Carregue dados de um arquivo .txt exportado anteriormente</p>
+                            <input type="file" id="import-file-input" accept=".txt" style="display: none;">
+                            <button class="btn btn--secondary btn--full-width" id="import-data-btn">
+                                <span>⬆️</span> Importar Dados
+                            </button>
+                            <div class="data-info" id="last-import-info"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3 class="card-title">📊 Estatísticas</h3>
+                            <div class="stats-list">
+                                <div class="stat-item">
+                                    <span class="stat-item-label">Total de Projetos:</span>
+                                    <span class="stat-item-value" id="stat-total-projects">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-item-label">Total de Fornecedores:</span>
+                                    <span class="stat-item-value" id="stat-total-suppliers">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-item-label">Orçamento Total:</span>
+                                    <span class="stat-item-value" id="stat-total-budget">R$ 0,00</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-item-label">Vínculos Projeto-Fornecedor:</span>
+                                    <span class="stat-item-value" id="stat-total-links">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3 class="card-title">🗑️ Limpar Dados</h3>
+                            <p class="card-description">Remova todos os projetos e fornecedores (cuidado: irreversível!)</p>
+                            <button class="btn btn--outline btn--full-width" id="clear-data-btn" style="color: var(--color-error); border-color: var(--color-error);">
+                                <span>⚠️</span> Limpar Todos os Dados
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="project-modal-title">Adicionar Projeto</h3>
+                <button class="modal-close" id="close-project-modal">✕</button>
+            </div>
+            <form id="project-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Nome do Projeto *</label>
+                        <input type="text" class="form-control" id="project-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descrição</label>
+                        <textarea class="form-control" id="project-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Data de Início *</label>
+                            <input type="date" class="form-control" id="project-start-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Data de Término *</label>
+                            <input type="date" class="form-control" id="project-end-date" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Status *</label>
+                            <select class="form-control" id="project-status" required>
+                                <option value="Planning">Planejamento</option>
+                                <option value="In Progress">Em Andamento</option>
+                                <option value="Completed">Concluído</option>
+                                <option value="On Hold">Em Espera</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Orçamento</label>
+                            <input type="text" class="form-control" id="project-budget" placeholder="R$ 0,00">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fornecedores Vinculados</label>
+                        <div id="supplier-checkboxes" class="checkbox-group"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" id="cancel-project-btn">Cancelar</button>
+                    <button type="submit" class="btn btn--primary" id="save-project-btn">Salvar Projeto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supplier Modal -->
+    <div class="modal" id="supplier-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="supplier-modal-title">Adicionar Fornecedor</h3>
+                <button class="modal-close" id="close-supplier-modal">✕</button>
+            </div>
+            <form id="supplier-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Nome do Fornecedor *</label>
+                        <input type="text" class="form-control" id="supplier-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nome do Contato *</label>
+                        <input type="text" class="form-control" id="supplier-contact-name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="supplier-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telefone</label>
+                            <input type="tel" class="form-control" id="supplier-phone" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Categoria *</label>
+                        <select class="form-control" id="supplier-category" required>
+                            <option value="Services">Serviços</option>
+                            <option value="Materials">Materiais</option>
+                            <option value="Equipment">Equipamentos</option>
+                            <option value="Consulting">Consultoria</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notas</label>
+                        <textarea class="form-control" id="supplier-notes" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="supplier-active" checked>
+                            <span>Fornecedor Ativo</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn--secondary" id="cancel-supplier-btn">Cancelar</button>
+                    <button type="submit" class="btn btn--primary" id="save-supplier-btn">Salvar Fornecedor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirm-modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirm-modal-title">Confirmar Ação</h3>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-modal-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn--secondary" id="confirm-cancel-btn">Cancelar</button>
+                <button type="button" class="btn btn--primary" id="confirm-ok-btn">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
